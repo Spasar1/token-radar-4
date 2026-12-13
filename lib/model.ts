@@ -173,8 +173,13 @@ export function buildRadar(snapshot: Snapshot): { board: Row[]; radar: RadarData
     const pct = percentileOf(tvls, p.tvl_usd);
     const peers = peersByCategory.get(category) ?? [];
     const w = peers.length / (peers.length + 8);
-    const gross = mixtureQuantile(peers, globalPeers, pct);
-    const retained = 0.55 + 0.30 * w;
+    const grossRaw = mixtureQuantile(peers, globalPeers, pct);
+    // Guard: a non-finite or negative mapped value can only come from a
+    // degenerate peer set; floor it at zero rather than emit NaN downstream.
+    const gross = Number.isFinite(grossRaw) && grossRaw > 0 ? grossRaw : 0;
+    // Retained fraction is clamped so the haircut can never invert sign
+    // if the shrinkage weight is ever retuned outside [0, 1].
+    const retained = Math.min(0.85, Math.max(0.55, 0.55 + 0.30 * w));
     rows.push({
       slug: p.slug, name: p.name, rank: 0,
       implied_value_usd: Math.max(1, Math.round(gross * retained)),
