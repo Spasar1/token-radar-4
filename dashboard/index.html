@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peer-percentile implied-FDV radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div>
+    <p class="kicker">Token launch radar · sealed snapshot, no live feed</p>
+    <h1>Peer-percentile<br>implied-FDV radar</h1>
+    <p class="lede">Where does a pre-token protocol stand among its category peers — and what
+    would a token be worth if it traded like the peer sitting at that same rank?</p>
+  </div>
+  <dl class="facts" id="facts"></dl>
+</header>
+
+<section class="method" aria-label="Method">
+  <div class="method-step"><span>1</span><p><b>Locate.</b> TVL percentile inside its own category.</p></div>
+  <div class="method-arrow">→</div>
+  <div class="method-step"><span>2</span><p><b>Map.</b> Same percentile of tokenized peers' value distribution.</p></div>
+  <div class="method-arrow">→</div>
+  <div class="method-step"><span>3</span><p><b>Shrink.</b> Sparse categories blend toward global peers, w = n/(n+8).</p></div>
+  <div class="method-arrow">→</div>
+  <div class="method-step"><span>4</span><p><b>Haircut.</b> Rank keeps 55–85% of gross; thin evidence ranks lower.</p></div>
+</section>
+
+<section class="controls" aria-label="Filters">
+  <label class="field grow">Search
+    <input id="q" type="search" placeholder="Protocol, category or chain…" autocomplete="off">
+  </label>
+  <label class="field">Category
+    <select id="cat"><option value="">All categories</option></select>
+  </label>
+  <label class="field">Min. TVL percentile
+    <select id="minpct">
+      <option value="0">Any</option><option value="0.5">p50+</option>
+      <option value="0.75">p75+</option><option value="0.9">p90+</option>
+    </select>
+  </label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <p class="count" id="count" role="status"></p>
+</section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <div class="board-head">
+      <span>#</span><span>Protocol</span><span>TVL percentile in category</span>
+      <span class="num">Implied FDV after haircut</span>
+    </div>
+    <ol class="rows" id="rows"></ol>
+    <p class="empty" id="empty" hidden>No protocol matches these filters. Loosen the percentile floor or clear the search.</p>
+  </section>
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<footer class="notes">
+  <div>
+    <h2>Method, in full</h2>
+    <ul id="method-list"></ul>
+  </div>
+  <div>
+    <h2>Exclusions &amp; limits</h2>
+    <ul id="exclusion-list"></ul>
+  </div>
+  <p class="fineprint" id="fineprint"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
